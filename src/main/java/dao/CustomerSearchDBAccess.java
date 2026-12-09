@@ -45,23 +45,23 @@ public class CustomerSearchDBAccess {
 	// ===== 2. 検索処理 =====
 
 	private static final String SELECT =
-		"SELECT cust_id, cust_name, kana, tel, address FROM customer";
+		"SELECT CUSTID, CUSTNAME, KANA, TEL, ADDRESS FROM customer";
 
 	// 電話番号のみで検索する
 	public ArrayList<Customer> searchCustomerByTel(String tel) throws Exception {
-		return search(SELECT + " WHERE tel LIKE ? ORDER BY cust_id",
+		return search(SELECT + " WHERE TEL LIKE ? ORDER BY CUSTID",
 				"%" + tel + "%");
 	}
 
 	// カナのみで検索する
 	public ArrayList<Customer> searchCustomerByKana(String kana) throws Exception {
-		return search(SELECT + " WHERE kana LIKE ? ORDER BY cust_id",
+		return search(SELECT + " WHERE KANA LIKE ? ORDER BY CUSTID",
 				"%" + kana + "%");
 	}
 
 	// 電話番号とカナの両方で検索する
 	public ArrayList<Customer> searchCustomer(String tel, String kana) throws Exception {
-		return search(SELECT + " WHERE tel LIKE ? AND kana LIKE ? ORDER BY cust_id",
+		return search(SELECT + " WHERE TEL LIKE ? AND KANA LIKE ? ORDER BY CUSTID",
 				"%" + tel + "%", "%" + kana + "%");
 	}
 
@@ -79,11 +79,11 @@ public class CustomerSearchDBAccess {
 			try (ResultSet rs = st.executeQuery()) {
 				while (rs.next()) {
 					list.add(new Customer(
-						rs.getInt("cust_id"),
-						rs.getString("cust_name"),
-						rs.getString("kana"),
-						rs.getString("tel"),
-						rs.getString("address")));
+						rs.getInt("CUSTID"),
+						rs.getString("CUSTNAME"),
+						rs.getString("KANA"),
+						rs.getString("TEL"),
+						rs.getString("ADDRESS")));
 				}
 			}
 		} catch (SQLException e) {
