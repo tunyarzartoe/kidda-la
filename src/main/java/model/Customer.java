@@ -9,13 +9,18 @@
 
 package model;
 
-public class Customer {
+import java.io.Serializable;
+
+public class Customer implements Serializable {
 
 	private int custId;
 	private String custName;
 	private String kana;
 	private String tel;
 	private String address;
+
+	public Customer() {
+	}
 
 	public Customer(int custId, String custName, String kana, String tel, String address) {
 		this.custId = custId;
@@ -29,20 +34,40 @@ public class Customer {
 		return custId;
 	}
 
+	public void setCustId(int custId) {
+		this.custId = custId;
+	}
+
 	public String getCustName() {
 		return custName;
+	}
+
+	public void setCustName(String custName) {
+		this.custName = custName;
 	}
 
 	public String getKana() {
 		return kana;
 	}
 
+	public void setKana(String kana) {
+		this.kana = kana;
+	}
+
 	public String getTel() {
 		return tel;
 	}
 
+	public void setTel(String tel) {
+		this.tel = tel;
+	}
+
 	public String getAddress() {
 		return address;
+	}
+
+	public void setAddress(String address) {
+		this.address = address;
 	}
 
 }

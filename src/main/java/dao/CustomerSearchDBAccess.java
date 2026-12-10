@@ -1,3 +1,12 @@
+/**
+ * クラス名：	CustomerSearchDBAccess
+ * 概要　　：	顧客情報検索DAO
+ * 作成者名：
+ * 作成日　：
+ * 修正者名：
+ * 修正日　：
+ */
+
 package dao;
 
 import java.sql.Connection;
@@ -42,50 +51,94 @@ public class CustomerSearchDBAccess {
 		}
 	}
 
-	// ===== 2. 検索処理 =====
-
-	private static final String SELECT =
-		"SELECT CUSTID, CUSTNAME, KANA, TEL, ADDRESS FROM customer";
-
-	// 電話番号のみで検索する
+	// 電話番号（完全一致）で検索する
 	public ArrayList<Customer> searchCustomerByTel(String tel) throws Exception {
-		return search(SELECT + " WHERE TEL LIKE ? ORDER BY CUSTID",
-				"%" + tel + "%");
-	}
-
-	// カナのみで検索する
-	public ArrayList<Customer> searchCustomerByKana(String kana) throws Exception {
-		return search(SELECT + " WHERE KANA LIKE ? ORDER BY CUSTID",
-				"%" + kana + "%");
-	}
-
-	// 電話番号とカナの両方で検索する
-	public ArrayList<Customer> searchCustomer(String tel, String kana) throws Exception {
-		return search(SELECT + " WHERE TEL LIKE ? AND KANA LIKE ? ORDER BY CUSTID",
-				"%" + tel + "%", "%" + kana + "%");
-	}
-
-	// 共通の検索処理
-	private ArrayList<Customer> search(String sql, String... params) throws Exception {
 		ArrayList<Customer> list = new ArrayList<Customer>();
 		Connection con = createConnection();
 		if (con == null) {
 			throw new Exception("データベースに接続できませんでした。");
 		}
-		try (PreparedStatement st = con.prepareStatement(sql)) {
-			for (int i = 0; i < params.length; i++) {
-				st.setString(i + 1, params[i]);
+		try {
+			String sql = "SELECT CUSTID, CUSTNAME, KANA, TEL, ADDRESS FROM CUSTOMER WHERE TEL = ?";
+			PreparedStatement st = con.prepareStatement(sql);
+			st.setString(1, tel);
+			ResultSet rs = st.executeQuery();
+			while (rs.next()) {
+				Customer c = new Customer();
+				c.setCustId(rs.getInt("CUSTID"));
+				c.setCustName(rs.getString("CUSTNAME"));
+				c.setKana(rs.getString("KANA"));
+				c.setTel(rs.getString("TEL"));
+				c.setAddress(rs.getString("ADDRESS"));
+				list.add(c);
 			}
-			try (ResultSet rs = st.executeQuery()) {
-				while (rs.next()) {
-					list.add(new Customer(
-						rs.getInt("CUSTID"),
-						rs.getString("CUSTNAME"),
-						rs.getString("KANA"),
-						rs.getString("TEL"),
-						rs.getString("ADDRESS")));
-				}
+			rs.close();
+			st.close();
+		} catch (SQLException e) {
+			e.printStackTrace();
+			throw new Exception("データベース処理中にエラーが発生しました。", e);
+		} finally {
+			closeConnection(con);
+		}
+		return list;
+	}
+
+	// カナ（部分一致）で検索する
+	public ArrayList<Customer> searchCustomerByKana(String kana) throws Exception {
+		ArrayList<Customer> list = new ArrayList<Customer>();
+		Connection con = createConnection();
+		if (con == null) {
+			throw new Exception("データベースに接続できませんでした。");
+		}
+		try {
+			String sql = "SELECT CUSTID, CUSTNAME, KANA, TEL, ADDRESS FROM CUSTOMER WHERE KANA LIKE ?";
+			PreparedStatement st = con.prepareStatement(sql);
+			st.setString(1, "%" + kana + "%");
+			ResultSet rs = st.executeQuery();
+			while (rs.next()) {
+				Customer c = new Customer();
+				c.setCustId(rs.getInt("CUSTID"));
+				c.setCustName(rs.getString("CUSTNAME"));
+				c.setKana(rs.getString("KANA"));
+				c.setTel(rs.getString("TEL"));
+				c.setAddress(rs.getString("ADDRESS"));
+				list.add(c);
 			}
+			rs.close();
+			st.close();
+		} catch (SQLException e) {
+			e.printStackTrace();
+			throw new Exception("データベース処理中にエラーが発生しました。", e);
+		} finally {
+			closeConnection(con);
+		}
+		return list;
+	}
+
+	// 電話番号（完全一致）かつカナ（部分一致）で検索する
+	public ArrayList<Customer> searchCustomer(String tel, String kana) throws Exception {
+		ArrayList<Customer> list = new ArrayList<Customer>();
+		Connection con = createConnection();
+		if (con == null) {
+			throw new Exception("データベースに接続できませんでした。");
+		}
+		try {
+			String sql = "SELECT CUSTID, CUSTNAME, KANA, TEL, ADDRESS FROM CUSTOMER WHERE TEL = ? AND KANA LIKE ?";
+			PreparedStatement st = con.prepareStatement(sql);
+			st.setString(1, tel);
+			st.setString(2, "%" + kana + "%");
+			ResultSet rs = st.executeQuery();
+			while (rs.next()) {
+				Customer c = new Customer();
+				c.setCustId(rs.getInt("CUSTID"));
+				c.setCustName(rs.getString("CUSTNAME"));
+				c.setKana(rs.getString("KANA"));
+				c.setTel(rs.getString("TEL"));
+				c.setAddress(rs.getString("ADDRESS"));
+				list.add(c);
+			}
+			rs.close();
+			st.close();
 		} catch (SQLException e) {
 			e.printStackTrace();
 			throw new Exception("データベース処理中にエラーが発生しました。", e);

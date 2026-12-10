@@ -33,6 +33,7 @@ public class CustomerSearchAction {
 		if (list != null && list.size() != 0) {
 			customerData = OrderControlUtility.customerToArray(list);
 		}
+		System.out.println("Customer Data ==>"+customerData);
 		return customerData;
 	}
 
