@@ -1,12 +1,11 @@
 /**
  * クラス名：	CustomerSearchDBAccess
  * 概要　　：	顧客情報検索DAO
- * 作成者名：
- * 作成日　：
+ * 作成者名：トウン、ミン
+ * 作成日　：12/11
  * 修正者名：
  * 修正日　：
  */
-
 package dao;
 
 import java.sql.Connection;

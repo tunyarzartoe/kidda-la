@@ -13,11 +13,11 @@ import java.io.Serializable;
 
 public class Customer implements Serializable {
 
-	private int custId;
-	private String custName;
-	private String kana;
-	private String tel;
-	private String address;
+	private int custId; //顧客ID
+	private String custName; //顧客名
+	private String kana; //カナ
+	private String tel;//電話番号
+	private String address;//住所
 
 	public Customer() {
 	}

@@ -14,13 +14,21 @@ public class CustomerSearchAction {
 	 */
 	public String[][] execute(String[] data) throws Exception {
 
+		String tel = (data != null && data.length > 0 && data[0] != null)
+				? data[0] : "";
+ 
+		String kana = (data != null && data.length > 1 && data[1] != null)
+				? data[1] : "";
+		
+		tel = tel.replaceAll("[ ]", "");
+		kana = kana.replaceAll("[ ]", "");
 		// 半角スペースと全角スペースを取り除く
-		String tel = removeSpaces(data[0]);
-		String kana = removeSpaces(data[1]);
+//		String tel = removeSpaces(data[0]);
+//		String kana = removeSpaces(data[1]);
 
 		CustomerSearchDBAccess dao = new CustomerSearchDBAccess();
 		ArrayList<Customer> list = null;
-
+		
 		if (!tel.equals("") && kana.equals("")) {
 			list = dao.searchCustomerByTel(tel);
 		} else if (tel.equals("") && !kana.equals("")) {
@@ -33,7 +41,7 @@ public class CustomerSearchAction {
 		if (list != null && list.size() != 0) {
 			customerData = OrderControlUtility.customerToArray(list);
 		}
-		System.out.println("Customer Data ==>"+customerData);
+//		System.out.println("Customer Data ==>"+customerData);
 		return customerData;
 	}
 
