@@ -20,7 +20,7 @@ import model.Customer;
 public class CustomerSearchDBAccess {
 
 	// DBとの接続を作成する
-	private Connection createConnection() {
+	private Connection createConnection() throws Exception{
 		Connection con = null;
 		try {
 			Class.forName("com.mysql.cj.jdbc.Driver");
@@ -29,8 +29,8 @@ public class CustomerSearchDBAccess {
 					"user1",
 					"pass1");
 		} catch (ClassNotFoundException e) {
-			System.out.println("JDBCドライバが見つかりません。");
 			e.printStackTrace();
+			throw new Exception("JDBCドライバが見つかりません。");
 		} catch (SQLException e) {
 			System.out.println("DB接続時にエラーが発生しました。");
 			e.printStackTrace();
@@ -39,7 +39,7 @@ public class CustomerSearchDBAccess {
 	}
 
 	// DBとの接続を閉じる
-	private void closeConnection(Connection con) {
+	private void closeConnection(Connection con) throws Exception{
 		try {
 			if (con != null) {
 				con.close();
@@ -54,9 +54,6 @@ public class CustomerSearchDBAccess {
 	public ArrayList<Customer> searchCustomerByTel(String tel) throws Exception {
 		ArrayList<Customer> list = new ArrayList<Customer>();
 		Connection con = createConnection();
-		if (con == null) {
-			throw new Exception("データベースに接続できませんでした。");
-		}
 		try {
 			String sql = "SELECT CUSTID, CUSTNAME, KANA, TEL, ADDRESS FROM CUSTOMER WHERE TEL = ?";
 			PreparedStatement st = con.prepareStatement(sql);
@@ -86,9 +83,6 @@ public class CustomerSearchDBAccess {
 	public ArrayList<Customer> searchCustomerByKana(String kana) throws Exception {
 		ArrayList<Customer> list = new ArrayList<Customer>();
 		Connection con = createConnection();
-		if (con == null) {
-			throw new Exception("データベースに接続できませんでした。");
-		}
 		try {
 			String sql = "SELECT CUSTID, CUSTNAME, KANA, TEL, ADDRESS FROM CUSTOMER WHERE KANA LIKE ?";
 			PreparedStatement st = con.prepareStatement(sql);
